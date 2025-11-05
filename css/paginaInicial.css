@@ -1,0 +1,409 @@
+/* Reset e Configurações Globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fundo da Página */
+.pagina-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.conteudo {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Hero Section - ALTURA REDUZIDA */
+.hero-section {
+  height: 15vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 800px;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 1s ease-out;
+  line-height: 1.3;
+}
+
+.vialog-text {
+  color: #3f51b5;
+  font-size: 2.2rem;
+}
+
+.hero-content h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #5d6d7e;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero-content p {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 1s ease-out 0.4s both;
+  margin: 0;
+}
+
+/* Carrossel Section - REDUZIDO E PROPORCIONAL */
+.carrossel-section {
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.carrossel-container {
+  width: 100%;
+  max-width: 1200px;
+  height: 45vh; /* Reduzido de 65vh para 45vh */
+}
+
+.carrossel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px; /* Bordas um pouco menores */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Sombra mais suave */
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  height: 100%;
+  width: 100%;
+  aspect-ratio: 16/9; /* Proporção 16:9 para manter proporção */
+}
+
+.carrossel-slides-container {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.carrossel-slides {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+  height: 100%;
+}
+
+.carrossel-slide {
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.carrossel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carrossel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  color: #3f51b5;
+  border: none;
+  padding: 0.8rem;
+  cursor: pointer;
+  font-size: 1.8rem;
+  z-index: 10;
+  transition: all 0.3s;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carrossel-btn:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+}
+
+.carrossel-btn-prev {
+  left: 0.8rem;
+}
+
+.carrossel-btn-next {
+  right: 0.8rem;
+}
+
+.carrossel-indicadores {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.2rem;
+  gap: 0.6rem;
+}
+
+.carrossel-indicador {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(63, 81, 181, 0.4);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.carrossel-indicador.active {
+  background: #3f51b5;
+  transform: scale(1.3);
+}
+
+.carrossel-indicador:hover {
+  background: #3f51b5;
+  transform: scale(1.2);
+}
+
+/* Cards Section - SEM COR DE FUNDO */
+.cards-section {
+  padding: 2rem 2rem;
+  background: transparent;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.card {
+  background: transparent;
+  padding: 2rem 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: all 0.3s ease;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-color: #3f51b5;
+}
+
+.card .icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  transition: transform 0.3s;
+}
+
+.card:hover .icon {
+  transform: scale(1.1);
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s;
+}
+
+.card-link:hover {
+  color: #3f51b5;
+}
+
+.card h3 {
+  margin: 0.8rem 0;
+  color: #2c3e50;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.card p {
+  color: #5d6d7e;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Animações */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .carrossel-container {
+    height: 40vh; /* Reduzido em tablets */
+    max-width: 1000px;
+  }
+  
+  .cards-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    height: 12vh;
+    padding: 0.5rem 1rem;
+  }
+  
+  .hero-content h1 {
+    font-size: 1.5rem;
+  }
+  
+  .vialog-text {
+    font-size: 1.8rem;
+  }
+  
+  .hero-content h2 {
+    font-size: 1rem;
+  }
+  
+  .hero-content p {
+    font-size: 0.8rem;
+  }
+  
+  .carrossel-section {
+    padding: 0.8rem 1rem;
+  }
+  
+  .carrossel-container {
+    height: 35vh; /* Reduzido em mobile */
+  }
+  
+  .carrossel {
+    border-radius: 10px;
+  }
+  
+  .carrossel-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0.7rem;
+    font-size: 1.5rem;
+  }
+  
+  .carrossel-btn-prev {
+    left: 0.5rem;
+  }
+  
+  .carrossel-btn-next {
+    right: 0.5rem;
+  }
+  
+  .carrossel-indicadores {
+    margin-top: 1rem;
+  }
+  
+  .cards-section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .cards-container {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  
+  .card {
+    padding: 1.5rem 1rem;
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    height: 10vh;
+  }
+  
+  .hero-content h1 {
+    font-size: 1.3rem;
+  }
+  
+  .vialog-text {
+    font-size: 1.5rem;
+  }
+  
+  .hero-content h2 {
+    font-size: 0.9rem;
+  }
+  
+  .hero-content p {
+    font-size: 0.75rem;
+  }
+  
+  .carrossel-section {
+    padding: 0.5rem 1rem;
+  }
+  
+  .carrossel-container {
+    height: 30vh; /* Reduzido em mobile pequeno */
+  }
+  
+  .carrossel-btn {
+    width: 35px;
+    height: 35px;
+    padding: 0.6rem;
+    font-size: 1.3rem;
+  }
+  
+  .carrossel-indicador {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .card .icon {
+    font-size: 2.5rem;
+  }
+}
+
+/* Para telas muito grandes */
+@media (min-width: 1600px) {
+  .carrossel-container {
+    max-width: 1400px;
+    height: 50vh; /* Um pouco maior em telas grandes */
+  }
+}
